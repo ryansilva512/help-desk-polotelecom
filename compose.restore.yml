@@ -1,0 +1,27 @@
+name: polo-desk-restore-test
+
+services:
+  mysql-restore:
+    image: container-registry.oracle.com/mysql/community-server:8.4.12@sha256:7dcc4add9183664de3a214daf85a50c3ba6cccfd7534f700b6561bf5b41885be
+    environment:
+      MYSQL_ROOT_PASSWORD: ${RESTORE_ROOT_PASSWORD:-restore_test_only}
+      MYSQL_DATABASE: ${RESTORE_DATABASE:-polo_desk_restore_test}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+      - --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY
+      - --log-bin-trust-function-creators=1
+    ports:
+      - 127.0.0.1:3307:3306
+    volumes:
+      - mysql-restore-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mysql-restore-data:

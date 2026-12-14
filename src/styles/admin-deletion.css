@@ -1,0 +1,11 @@
+.delete-record-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow-y: auto; color: var(--ink-950); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow-lg); }
+.delete-record-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.delete-record-dialog h2 { margin: 0 0 14px; font-size: 18px; }
+.delete-record-dialog p { color: var(--ink-700); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.delete-record-dialog .delete-record-name { color: var(--ink-950); font-weight: 650; }
+.delete-record-dialog .alert { margin: 16px 0 0; }
+.delete-record-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.admin-delete-action { padding-top: 14px; border-top: 1px solid var(--line); }
+.admin-record-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.client-unit > .button { margin-top: 12px; }
+@media (max-width: 480px) { .delete-record-dialog { padding: 20px; } .delete-record-actions .button { flex: 1 1 auto; } }
